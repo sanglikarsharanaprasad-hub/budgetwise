@@ -12,6 +12,7 @@ export function Transactions() {
   const [items, setItems] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [title, setTitle] = useState('');
   const [amount, setAmount] = useState('');
@@ -22,10 +23,11 @@ export function Transactions() {
   async function fetchTransactions() {
     if (!user) return;
     setLoading(true);
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('transactions')
       .select('*')
       .order('date', { ascending: false });
+    if (error) setErrorMsg(error.message);
     setItems(data ?? []);
     setLoading(false);
   }
@@ -41,6 +43,7 @@ export function Transactions() {
     if (!title.trim() || numericAmount <= 0) return;
 
     setSaving(true);
+    setErrorMsg(null);
     const { error } = await supabase.from('transactions').insert({
       user_id: user.id,
       title: title.trim(),
@@ -51,7 +54,9 @@ export function Transactions() {
     });
 
     setSaving(false);
-    if (!error) {
+    if (error) {
+      setErrorMsg(error.message);
+    } else {
       setTitle('');
       setAmount('');
       fetchTransactions();
@@ -60,7 +65,9 @@ export function Transactions() {
 
   const handleDelete = async (id: string) => {
     const { error } = await supabase.from('transactions').delete().eq('id', id);
-    if (!error) {
+    if (error) {
+      setErrorMsg(error.message);
+    } else {
       setItems((prev) => prev.filter((item) => item.id !== id));
     }
   };
@@ -71,6 +78,12 @@ export function Transactions() {
         <h1 className="text-2xl font-bold text-slate-900">Transactions</h1>
         <p className="text-sm text-slate-500">Record and manage your income and expenses</p>
       </div>
+
+      {errorMsg && (
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+          Error: {errorMsg}
+        </div>
+      )}
 
       <form
         onSubmit={handleAdd}
@@ -163,7 +176,7 @@ export function Transactions() {
                 <div>
                   <p className="text-sm font-medium text-slate-900">{tx.title}</p>
                   <p className="text-xs text-slate-500">
-                    {tx.category} â€¢ {tx.date} â€¢ <span className="capitalize">{tx.type}</span>
+                    {tx.category} • {tx.date} • <span className="capitalize">{tx.type}</span>
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
