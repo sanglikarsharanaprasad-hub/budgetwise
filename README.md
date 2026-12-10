@@ -1,4 +1,4 @@
-# BudgetWise (B25EA0304)
+# BudgetWise 
 
 A personal finance and student expense tracking web application built with **React**, **TypeScript**, **Tailwind CSS**, and **Supabase**.
 
