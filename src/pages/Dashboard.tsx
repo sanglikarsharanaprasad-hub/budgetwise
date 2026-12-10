@@ -60,7 +60,9 @@ export function Dashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-          <p className="text-sm text-slate-500">Overview for {currentMonth}</p>
+          <p className="text-sm text-slate-500">
+            Real-time overview of your income, expenses, and monthly budget health ({currentMonth})
+          </p>
         </div>
         <Link
           to="/transactions"
@@ -115,7 +117,7 @@ export function Dashboard() {
           <p className="text-sm text-slate-500 py-6 text-center">Loading transactions...</p>
         ) : transactions.length === 0 ? (
           <p className="text-sm text-slate-500 py-6 text-center">
-            No transactions yet. Add your first income or expense to get started.
+            No transactions yet — head to the Transactions tab to record your first entry.
           </p>
         ) : (
           <div className="divide-y divide-slate-100">
@@ -124,7 +126,7 @@ export function Dashboard() {
                 <div>
                   <p className="text-sm font-medium text-slate-900">{tx.title}</p>
                   <p className="text-xs text-slate-500">
-                    {tx.category} � {tx.date}
+                    {tx.category} · {tx.date}
                   </p>
                 </div>
                 <span
