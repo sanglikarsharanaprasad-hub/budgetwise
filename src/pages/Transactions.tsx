@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { Transaction, TransactionType } from '../types/finance';
 import { formatINR } from '../utils/formatCurrency';
 
-const CATEGORIES = ['Food & Mess', 'Travel', 'Hostel & Rent', 'Academics', 'Fitness', 'Salary / Allowance', 'Other'];
+const CATEGORIES = ['Food & Mess', 'Travel', 'Hostel & Rent', 'Academics', 'Medical', 'Fitness', 'Salary / Allowance', 'Other'];
 
 export function Transactions() {
   const { user } = useAuth();
@@ -176,7 +176,7 @@ export function Transactions() {
                 <div>
                   <p className="text-sm font-medium text-slate-900">{tx.title}</p>
                   <p className="text-xs text-slate-500">
-                    {tx.category} • {tx.date} • <span className="capitalize">{tx.type}</span>
+                    {tx.category} ï¿½ {tx.date} ï¿½ <span className="capitalize">{tx.type}</span>
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
