@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { Budget, Transaction } from '../types/finance';
 import { formatINR } from '../utils/formatCurrency';
 
-const CATEGORIES = ['Food & Mess', 'Travel', 'Hostel & Rent', 'Academics', 'Fitness', 'Other'];
+const CATEGORIES = ['Food & Mess', 'Travel', 'Hostel & Rent', 'Academics', 'Medical', 'Fitness', 'Other'];
 
 export function Budgets() {
   const { user } = useAuth();
@@ -143,7 +143,13 @@ export function Budgets() {
               </p>
               <div className="w-full h-2.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
                 <div
-                  className={`h-full rounded-full ${overBudget ? 'bg-rose-600' : 'bg-blue-600'}`}
+                  className={`h-2.5 rounded-full transition-all ${
+                    overBudget
+                      ? 'bg-rose-600'
+                      : pct >= 80
+                        ? 'bg-amber-500'
+                        : 'bg-blue-600'
+                  }`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
