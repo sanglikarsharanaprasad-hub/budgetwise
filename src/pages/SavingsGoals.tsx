@@ -1,3 +1,4 @@
+
 import { useEffect, useState, FormEvent } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -15,7 +16,11 @@ export function SavingsGoals() {
 
   async function fetchGoals() {
     if (!user) return;
-    const { data } = await supabase.from('savings_goals').select('*').order('created_at', { ascending: false });
+    const { data } = await supabase
+      .from('savings_goals')
+      .select('*')
+      .order('created_at', { ascending: false });
+
     setGoals(data ?? []);
   }
 
@@ -26,8 +31,10 @@ export function SavingsGoals() {
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
     if (!user) return;
+
     const target = Number(targetAmount);
     const current = Number(currentAmount) || 0;
+
     if (!title.trim() || target <= 0) return;
 
     const { error } = await supabase.from('savings_goals').insert({
@@ -48,7 +55,11 @@ export function SavingsGoals() {
   };
 
   const handleAddProgress = async (goal: SavingsGoal, addBy: number) => {
-    const nextAmount = Math.max(0, Number(goal.current_amount) + addBy);
+    const nextAmount = Math.max(
+      0,
+      Number(goal.current_amount) + addBy
+    );
+
     const { error } = await supabase
       .from('savings_goals')
       .update({ current_amount: nextAmount })
@@ -56,13 +67,21 @@ export function SavingsGoals() {
 
     if (!error) {
       setGoals((prev) =>
-        prev.map((g) => (g.id === goal.id ? { ...g, current_amount: nextAmount } : g))
+        prev.map((g) =>
+          g.id === goal.id
+            ? { ...g, current_amount: nextAmount }
+            : g
+        )
       );
     }
   };
 
   const handleDelete = async (id: string) => {
-    const { error } = await supabase.from('savings_goals').delete().eq('id', id);
+    const { error } = await supabase
+      .from('savings_goals')
+      .delete()
+      .eq('id', id);
+
     if (!error) {
       setGoals((prev) => prev.filter((g) => g.id !== id));
     }
@@ -71,8 +90,12 @@ export function SavingsGoals() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Savings Goals</h1>
-        <p className="text-sm text-slate-500">Track progress toward target amounts</p>
+        <h1 className="text-2xl font-bold text-slate-900">
+          Savings Goals
+        </h1>
+        <p className="text-sm text-slate-500">
+          Track progress toward target amounts
+        </p>
       </div>
 
       <form
@@ -80,7 +103,9 @@ export function SavingsGoals() {
         className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
       >
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Goal Name</label>
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Goal Name
+          </label>
           <input
             type="text"
             required
@@ -92,7 +117,9 @@ export function SavingsGoals() {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Target (INR)</label>
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Target (INR)
+          </label>
           <input
             type="number"
             required
@@ -105,7 +132,9 @@ export function SavingsGoals() {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Saved So Far (INR)</label>
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Saved So Far (INR)
+          </label>
           <input
             type="number"
             min="0"
@@ -117,7 +146,9 @@ export function SavingsGoals() {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Target Date</label>
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Target Date
+          </label>
           <input
             type="date"
             value={deadline}
@@ -137,14 +168,31 @@ export function SavingsGoals() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {goals.map((g) => {
-          const pct = Math.min(100, Math.round((Number(g.current_amount) / Number(g.target_amount)) * 100));
+          const pct = Math.min(
+            100,
+            Math.round(
+              (Number(g.current_amount) / Number(g.target_amount)) * 100
+            )
+          );
+
           return (
-            <div key={g.id} className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
+            <div
+              key={g.id}
+              className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3"
+            >
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-semibold text-slate-900">{g.title}</h3>
-                  {g.deadline && <p className="text-xs text-slate-500">Target date: {g.deadline}</p>}
+                  <h3 className="font-semibold text-slate-900">
+                    {g.title}
+                  </h3>
+
+                  {g.deadline && (
+                    <p className="text-xs text-slate-500">
+                      Target date: {g.deadline}
+                    </p>
+                  )}
                 </div>
+
                 <button
                   onClick={() => handleDelete(g.id)}
                   className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
@@ -155,16 +203,23 @@ export function SavingsGoals() {
 
               <div className="flex items-baseline justify-between text-sm">
                 <span className="font-semibold text-slate-900">
-                  {formatINR(Number(g.current_amount))} / {formatINR(Number(g.target_amount))}
+                  {formatINR(Number(g.current_amount))} /{' '}
+                  {formatINR(Number(g.target_amount))}
                 </span>
-                <span className="font-medium text-blue-700">{pct}%</span>
+
+                <span className="font-medium text-blue-700">
+                  {pct}%
+                </span>
               </div>
 
               <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${pct}%` }} />
+                <div
+                  className="h-full bg-emerald-600 rounded-full"
+                  style={{ width: `${pct}%` }}
+                />
               </div>
 
-              <div className="flex gap-2 pt-1">
+              <div className="flex gap-2 pt-1 flex-wrap">
                 <button
                   type="button"
                   onClick={() => handleAddProgress(g, 500)}
@@ -172,12 +227,21 @@ export function SavingsGoals() {
                 >
                   + ₹500
                 </button>
+
                 <button
                   type="button"
                   onClick={() => handleAddProgress(g, 1000)}
                   className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-800 cursor-pointer"
                 >
                   + ₹1,000
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleAddProgress(g, 2000)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-800 cursor-pointer"
+                >
+                  + ₹2,000
                 </button>
               </div>
             </div>
