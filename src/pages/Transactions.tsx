@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState, FormEvent } from 'react';
 import { Trash2, Plus, Search, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -11,6 +10,7 @@ const CATEGORIES = [
   'Travel',
   'Hostel & Rent',
   'Academics',
+  'Medical',
   'Fitness',
   'Salary / Allowance',
   'Other',
