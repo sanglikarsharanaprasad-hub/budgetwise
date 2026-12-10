@@ -5,7 +5,7 @@
 [![Backend](https://img.shields.io/badge/Backend-Supabase%20PostgreSQL%20%20RLS-3ECF8E?style=flat&logo=supabase)](https://supabase.com)
 [![Course](https://img.shields.io/badge/REVA%20University-B25EA0304-1D4ED8?style=flat)](#)
 
-**BudgetWise** is a full-stack personal finance web app for tracking `INR` income and expenses, managing monthly category budgets, tracking savings goals, and viewing real-time spending analytics. Built for the **Web and Mobile Application Development (`B25EA0304`)** Semester End Examination at the **School of Computer Science and Engineering, REVA University, Bengaluru**.
+**BudgetWise** is a full-stack personal finance web app for tracking `INR` income and expenses, managing monthly category budgets, tracking savings goals, and viewing real-time spending analytics. Built for the **Web and Mobile Application Development.
 
 ## Links
 
@@ -49,3 +49,24 @@ budgetwise/
     ├── utils/formatCurrency.ts
     ├── components/{Navbar,ProtectedRoute,StatCard}.tsx
     └── pages/{Login,Dashboard,Transactions,Budgets,SavingsGoals,Analytics}.tsx
+
+
+## Run Locally or Build for Production
+
+To run the project locally:
+
+```bash
+npm run dev
+```
+
+Starts the Vite development server at http://localhost:5173.
+
+To build the project for production:
+
+```bash
+npm run build
+```
+
+Compiles TypeScript and generates the production-ready files in the `dist/` directory.
+
+
